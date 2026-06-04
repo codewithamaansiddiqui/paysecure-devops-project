@@ -1,14 +1,15 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import psycopg2
+import os
 
 app = FastAPI()
 
 conn = psycopg2.connect(
-    host="postgres",
-    database="paysecure",
-    user="admin",
-    password="admin123"
+    host=os.getenv("DB_HOST", "postgres"),
+    database=os.getenv("DB_NAME", "paysecure"),
+    user=os.getenv("DB_USER", "admin"),
+    password=os.getenv("DB_PASSWORD", "admin123")
 )
 
 class Payment(BaseModel):
